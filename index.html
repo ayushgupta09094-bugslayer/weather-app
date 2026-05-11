@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean, responsive and interactive weather forecast app built with HTML, CSS and JavaScript." />
+  <title>Weatherly — Weather App</title>
+  <link rel="preconnect" href="https://api.openweathermap.org" />
+  <link rel="preconnect" href="https://openweathermap.org" />
+  <link rel="stylesheet" href="src/css/styles.css" />
+  <script src="src/js/config.js"></script>
+  <script src="src/js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card" aria-label="Weather dashboard">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Live Forecast</p>
+          <h1>Weatherly</h1>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
+          <span aria-hidden="true">☾</span>
+        </button>
+      </header>
+
+      <form class="search-panel" id="searchForm" autocomplete="off">
+        <label class="sr-only" for="cityInput">Search city</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="cityInput" placeholder="Search city, country..." spellcheck="false" />
+        </div>
+        <button class="primary-button" id="searchBtn" type="submit">Search</button>
+      </form>
+
+      <div class="quick-actions" aria-label="Weather controls">
+        <button class="soft-button" id="locationBtn" type="button">📍 Use my location</button>
+        <button class="soft-button" id="unitToggle" type="button">Show °F</button>
+        <button class="soft-button" id="favoriteBtn" type="button">☆ Save city</button>
+      </div>
+
+      <div class="status-card hidden" id="statusCard" role="status" aria-live="polite"></div>
+
+      <section class="current-grid">
+        <article class="current-weather glass-card">
+          <div class="location-row">
+            <div>
+              <p class="muted">Current weather</p>
+              <h2 id="locationName">Loading...</h2>
+              <p id="localTime" class="time-text">--</p>
+            </div>
+            <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon" />
+          </div>
+
+          <div class="temperature-row">
+            <h3 id="temperature">--°</h3>
+            <div>
+              <p id="condition">--</p>
+              <span id="description" class="pill">Fetching forecast</span>
+            </div>
+          </div>
+
+          <div class="weather-meta">
+            <span>Feels like <b id="feelsLike">--°</b></span>
+            <span>High / Low <b id="highLow">-- / --</b></span>
+          </div>
+        </article>
+
+        <article class="glass-card metric-card">
+          <span class="metric-icon">💧</span>
+          <p>Humidity</p>
+          <strong id="humidity">--%</strong>
+        </article>
+        <article class="glass-card metric-card">
+          <span class="metric-icon">🌬️</span>
+          <p>Wind</p>
+          <strong id="wind">--</strong>
+        </article>
+        <article class="glass-card metric-card">
+          <span class="metric-icon">👁️</span>
+          <p>Visibility</p>
+          <strong id="visibility">--</strong>
+        </article>
+        <article class="glass-card metric-card">
+          <span class="metric-icon">🧭</span>
+          <p>Pressure</p>
+          <strong id="pressure">--</strong>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">Next hours</p>
+            <h2>Hourly forecast</h2>
+          </div>
+          <button class="link-button" id="scrollHourly" type="button">Scroll →</button>
+        </div>
+        <div class="hourly-track" id="hourlyForecast" aria-label="Hourly forecast"></div>
+      </section>
+
+      <section class="section-block split-section">
+        <article class="daily-card glass-card">
+          <div class="section-title-row compact">
+            <div>
+              <p class="eyebrow">This week</p>
+              <h2>5 day forecast</h2>
+            </div>
+          </div>
+          <div id="dailyForecast" class="daily-list"></div>
+        </article>
+
+        <article class="side-card glass-card">
+          <div class="sun-card">
+            <p class="muted">Sunrise</p>
+            <strong id="sunrise">--:--</strong>
+          </div>
+          <div class="sun-card">
+            <p class="muted">Sunset</p>
+            <strong id="sunset">--:--</strong>
+          </div>
+          <div class="saved-card">
+            <div class="section-title-row compact">
+              <div>
+                <p class="eyebrow">Saved</p>
+                <h2>Quick cities</h2>
+              </div>
+            </div>
+            <div id="savedCities" class="chips"></div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
